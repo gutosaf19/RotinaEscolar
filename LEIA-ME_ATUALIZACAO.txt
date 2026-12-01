@@ -1,0 +1,37 @@
+ROTINA ESCOLAR INTELIGENTE - VERSAO CORRIGIDA
+=============================================
+
+O QUE FOI CORRIGIDO
+- lib/pages/tela_feriados_nacionais.dart: o CalendarioMensal era chamado com o
+  parametro antigo "feriadosDoMes" (que nao existe mais) e sem o parametro
+  obrigatorio "itensPorDia". Agora cada feriado da BrasilAPI e convertido com
+  ItemCalendario.deFeriado(...) e agrupado por dia do mes.
+- Nenhum outro arquivo de codigo foi alterado (eventos, tarefas, datas
+  importantes e SQLite continuam iguais).
+- applicationId (com.example.trabalho01_app), assinatura e versoes do Gradle
+  NAO foram alterados.
+- Adicionado GERAR_APK.bat (atalho para gerar o APK).
+
+ANALISE DO CODIGO
+- Pasta lib: 0 erros e 0 avisos (analise feita fora do Flutter oficial).
+- O APK NAO foi gerado pelo assistente (sem Flutter SDK no ambiente de
+  trabalho). Gere na sua maquina com o GERAR_APK.bat.
+
+COMO GERAR O APK (Windows)
+1. Extraia esta pasta em  C:\flutter_projetos  (fica C:\flutter_projetos\RotinaEscolar).
+   O caminho NAO pode ter acentos (corrige o erro "non-ASCII characters").
+2. De dois cliques em GERAR_APK.bat
+3. O APK fica em:
+   C:\flutter_projetos\RotinaEscolar\build\app\outputs\flutter-apk\app-release.apk
+
+COMO ATUALIZAR NO XIAOMI 14 SEM PERDER DADOS
+1. NAO desinstale o aplicativo.
+2. Copie o app-release.apk para o celular, abra o arquivo e toque em Atualizar/Instalar.
+3. As tarefas e preferencias sao mantidas; o banco SQLite migra sozinho.
+4. O .bat usa --build-number=2. Na proxima atualizacao use 3, depois 4...
+5. Se o Android recusar por "assinatura/conflito", PARE e nao desinstale
+   (desinstalar apaga os dados). Avise para decidirmos o que fazer.
+
+OBSERVACAO
+- tela_feriados_nacionais.dart e tela_calendario_escolar.dart sao telas antigas
+  que nenhuma tela do app abre; foram mantidas por seguranca.

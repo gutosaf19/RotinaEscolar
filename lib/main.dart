@@ -3,6 +3,7 @@
 // ==========================
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'pages/splash_screen.dart';
 
@@ -18,6 +19,16 @@ class OrganizadorEscolarApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Rotina Escolar Inteligente',
+
+      // Idioma português do Brasil: faz o seletor de data e de horário
+      // (usados no calendário e nos formulários) aparecerem em português.
+      locale: const Locale('pt', 'BR'),
+      supportedLocales: const [Locale('pt', 'BR')],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
 
       theme: ThemeData(
         primarySwatch: Colors.indigo,

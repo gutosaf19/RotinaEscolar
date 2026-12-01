@@ -6,18 +6,28 @@
 
 import 'package:flutter/material.dart';
 
+import '../componentes/previa_proximos.dart';
+
 class TelaInicio extends StatelessWidget {
   final int quantidadeTarefas;
+
+  // Ação do botão "Calendário Escolar" e da prévia de próximos compromissos.
+  final VoidCallback aoAbrirCalendario;
 
   const TelaInicio({
     super.key,
     required this.quantidadeTarefas,
+    required this.aoAbrirCalendario,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Card(
+    // ListView: a tela agora rola, pois além do cartão de boas-vindas
+    // exibe a prévia dos próximos compromissos (SQLite + BrasilAPI).
+    return ListView(
+      padding: const EdgeInsets.only(bottom: 20),
+      children: [
+        Card(
         elevation: 8,
         margin: const EdgeInsets.all(20),
 
@@ -65,10 +75,25 @@ class TelaInicio extends StatelessWidget {
                   fontSize: 18,
                 ),
               ),
+
+              // Acesso direto ao Calendário Escolar.
+              const SizedBox(height: 20),
+              ElevatedButton.icon(
+                onPressed: aoAbrirCalendario,
+                icon: const Icon(Icons.calendar_today),
+                label: const Text("Calendário Escolar"),
+              ),
             ],
           ),
         ),
       ),
+
+        // Prévia: próximos eventos, provas, trabalhos e feriados.
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: PreviaProximos(aoAbrirCalendario: aoAbrirCalendario),
+        ),
+      ],
     );
   }
 }

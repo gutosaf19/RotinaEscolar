@@ -1,4 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Permissão necessária para acessar a internet (consumo da BrasilAPI).
+         Sem ela, as requisições HTTP falham em builds release/profile. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
         android:label="trabalho01_app"
         android:name="${applicationName}"

@@ -14,6 +14,7 @@ import 'tela_planejamento.dart';
 // Novas telas: CRUD com SQLite e demonstração de SharedPreferences.
 import '../pages/tela_tarefas_bd.dart';
 import '../pages/tela_preferencias.dart';
+import '../pages/tela_calendario.dart';
 import '../animacoes/transicao_fade.dart';
 
 class TelaPrincipal extends StatefulWidget {
@@ -28,6 +29,10 @@ class _TelaPrincipalState extends State<TelaPrincipal> {
   int _indiceSelecionado = 0;
 
   final List<Tarefa> _tarefas = [];
+
+  // Muda sempre que o usuário volta do calendário. Usada como "key" da
+  // tela inicial para que a prévia de compromissos seja recarregada.
+  int _versaoAgenda = 0;
 
   // ======================
   // ADICIONAR TAREFA
@@ -67,6 +72,19 @@ class _TelaPrincipalState extends State<TelaPrincipal> {
 
     );
 
+  }
+
+  // ======================
+  // ABRIR CALENDÁRIO ESCOLAR (SQLite + BrasilAPI)
+  // ======================
+  Future<void> _abrirCalendario() async {
+    await Navigator.push(
+      context,
+      TransicaoFade(pagina: const TelaCalendario()),
+    );
+    // Ao voltar, atualiza a prévia da tela inicial com os dados novos.
+    if (!mounted) return;
+    setState(() => _versaoAgenda++);
   }
 
   // ======================
@@ -115,7 +133,9 @@ class _TelaPrincipalState extends State<TelaPrincipal> {
     final paginas = [
 
       TelaInicio(
+        key: ValueKey(_versaoAgenda),
         quantidadeTarefas: _tarefas.length,
+        aoAbrirCalendario: _abrirCalendario,
       ),
 
       TelaAdicionarTarefa(
@@ -144,6 +164,15 @@ class _TelaPrincipalState extends State<TelaPrincipal> {
         title: const Text(
           "Rotina Escolar Inteligente",
         ),
+
+        actions: [
+          // Ícone de calendário sempre visível na barra superior.
+          IconButton(
+            tooltip: "Calendário Escolar",
+            icon: const Icon(Icons.calendar_today),
+            onPressed: _abrirCalendario,
+          ),
+        ],
 
       ),
 
@@ -222,6 +251,16 @@ class _TelaPrincipalState extends State<TelaPrincipal> {
               Icons.calendar_month,
               "Planejamento",
               4,
+            ),
+
+            // Calendário Escolar (SQLite + BrasilAPI).
+            ListTile(
+              leading: const Icon(Icons.calendar_today),
+              title: const Text("Calendário Escolar"),
+              onTap: () {
+                Navigator.pop(context);
+                _abrirCalendario();
+              },
             ),
 
             const Divider(),

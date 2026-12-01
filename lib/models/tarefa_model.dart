@@ -16,12 +16,18 @@ class TarefaModel {
   final bool urgente;
   final String dia;
 
+  /// Data completa da tarefa em texto ISO ("2026-11-30"). É OPCIONAL:
+  /// tarefas antigas (só com dia da semana) continuam válidas e têm
+  /// data nula. Quando preenchida, a tarefa aparece no Calendário Escolar.
+  final String? data;
+
   TarefaModel({
     this.id,
     required this.titulo,
     required this.materia,
     required this.urgente,
     required this.dia,
+    this.data,
   });
 
   /// Converte o objeto em um Map<String, dynamic>, formato aceito
@@ -35,6 +41,7 @@ class TarefaModel {
       'materia': materia,
       'urgente': urgente ? 1 : 0,
       'dia': dia,
+      'data': data,
     };
   }
 
@@ -47,6 +54,8 @@ class TarefaModel {
       materia: map['materia'] as String,
       urgente: (map['urgente'] as int) == 1,
       dia: map['dia'] as String,
+      // Coluna criada na migração do banco (versão 2); pode ser nula.
+      data: map['data'] as String?,
     );
   }
 
@@ -58,6 +67,8 @@ class TarefaModel {
     String? materia,
     bool? urgente,
     String? dia,
+    String? data,
+    bool removerData = false,
   }) {
     return TarefaModel(
       id: id ?? this.id,
@@ -65,6 +76,7 @@ class TarefaModel {
       materia: materia ?? this.materia,
       urgente: urgente ?? this.urgente,
       dia: dia ?? this.dia,
+      data: removerData ? null : (data ?? this.data),
     );
   }
 }
